@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>DeadDrop</title
+  ><link rel="stylesheet" href="style.css" />
+  <main>
+    <header>
+      <b>DeadDrop</b><small>LOCAL WORKSPACE &nbsp; / &nbsp; DEADDROP</small>
+    </header>
+    <h1>Read it once.</h1>
+    <p>
+      Seal a note for another browser on this computer. Anyone with the complete
+      link can open it once.
+    </p>
+    <output id="status" role="alert"></output>
+    <div class="grid">
+      <section>
+        <form id="compose">
+          <h2>New private note</h2>
+          <label
+            >Message<textarea
+              id="note"
+              required
+              maxlength="2000"
+              placeholder="Write something temporary…"
+            ></textarea></label
+          ><label
+            >Expires after<select id="ttl">
+              <option value="600">10 minutes</option>
+              <option value="3600">1 hour</option>
+              <option value="86400">24 hours</option>
+            </select></label
+          ><button>Create one-time link</button>
+        </form>
+        <div id="ready" hidden>
+          <label
+            >Copy the entire link<textarea id="link" readonly></textarea></label
+          ><button id="copy">Copy link</button>
+        </div>
+        <div id="receive" hidden>
+          <h2>Sealed note</h2>
+          <p>Opening consumes the note even if the connection drops.</p>
+          <button id="reveal">Reveal once</button>
+          <pre id="plain"></pre>
+        </div>
+        <p><a href="/">Start over</a></p>
+      </section>
+      <article>
+        <small>01 / ENCRYPT</small><strong>Key stays in the link</strong>
+        <p>
+          The browser encrypts your text before sending it to the local server.
+        </p>
+        <small>02 / RETRIEVE</small><strong>One retrieval</strong>
+        <p>
+          Opening the page alone leaves the note untouched. Reveal removes the
+          encrypted record. Screenshots and copied text can survive.
+        </p>
+      </article>
+    </div>
+  </main>
+  <script src="app.js" defer></script>
+</html>
